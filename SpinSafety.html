@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Safety Week Spin Challenge</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Orbitron',sans-serif;
+    background: linear-gradient(-45deg, #000000, #ff0000, #000000) !important;
+    background-size: 400% 400% !important;
+    animation: bgMove 12s ease infinite !important;
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:30px;
+    margin-bottom:50px;
+    font-size:30px;
+    color:#ffcc00;
+    text-shadow:0 0 15px #ff6600;
+}
+
+.scoreboard{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#111;
+    padding:15px 25px;
+    border-radius:10px;
+    box-shadow:0 0 20px #ff6600;
+    font-size:18px;
+}
+
+.container{
+    display:flex;
+    justify-content:center;
+    gap:80px;
+}
+
+.wheel-wrapper{
+    position:relative;
+}
+
+.pointer{
+    position:absolute;
+    top:-35px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:0;
+    border-left:20px solid transparent;
+    border-right:20px solid transparent;
+    border-top:35px solid #ff0000;
+    filter:drop-shadow(0 0 10px red);
+    z-index:10;
+}
+
+button{
+    margin-top:35px;
+    padding:12px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:6px;
+    background:linear-gradient(45deg,#ff6600,#ff0000);
+    color:white;
+    cursor:pointer;
+    box-shadow:0 0 15px #ff6600;
+}
+
+#questionBox{
+    margin-top:35px;
+    font-size:20px;
+    min-height:60px;
+}
+
+.optionsGrid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    max-width:600px;
+    margin:20px auto;
+}
+
+.optionBtn{
+    padding:15px;
+    font-size:16px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:linear-gradient(45deg,#ff9900,#ff3300);
+    color:white;
+    box-shadow:0 0 10px #ff6600;
+    transition:0.2s;
+}
+.optionBtn:hover{
+    transform:scale(1.05);
+}
+
+canvas.confetti{
+    position:fixed;
+    top:0;
+    left:0;
+    pointer-events:none;
+}
+
+/* =============================== */
+/* 🎰 PREMIUM HD CASINO LIGHTS 🎰 */
+/* =============================== */
+
+.lightBeams{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    z-index:-1;
+    background: radial-gradient(circle at center, #1a001a 0%, #000000 70%);
+}
+
+.lightBeams::before,
+.lightBeams::after{
+    content:"";
+    position:absolute;
+    width:250%;
+    height:250%;
+    top:-75%;
+    left:-75%;
+    background: conic-gradient(
+        #ff0080,
+        transparent 15%,
+        #00ffff,
+        transparent 30%,
+        #ffcc00,
+        transparent 45%,
+        #00ff99,
+        transparent 60%,
+        #ff0080
+    );
+    animation: rotateBeams 8s linear infinite;
+    opacity:0.9;
+    filter: blur(60px);
+}
+
+.lightBeams::after{
+    animation-duration: 14s;
+    opacity:0.7;
+}
+
+@keyframes rotateBeams{
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* =============================== */
+/* 🌟 GOLDEN SPOTLIGHT EFFECT 🌟 */
+/* =============================== */
+
+.goldSpotlight{
+    position:fixed;
+    top:0;
+    left:50%;
+    transform:translateX(-50%);
+    width:800px;
+    height:600px;
+    pointer-events:none;
+    z-index:-1;
+
+    background: radial-gradient(
+        ellipse at center top,
+        rgba(255,215,0,0.8) 0%,
+        rgba(255,215,0,0.4) 20%,
+        rgba(255,215,0,0.15) 40%,
+        rgba(255,215,0,0.05) 60%,
+        transparent 80%
+    );
+
+    filter: blur(60px);
+}
+
+/* =============================== */
+/* 🏆 GOLDEN GLOW RING EFFECT 🏆 */
+/* =============================== */
+
+.wheel-wrapper.glow {
+    animation: goldPulse 1.5s infinite alternate;
+}
+
+.wheel-wrapper.glow canvas {
+    border-radius:50%;
+    box-shadow:
+        0 0 20px gold,
+        0 0 40px orange,
+        0 0 60px gold,
+        0 0 80px rgba(255,215,0,0.8);
+}
+
+@keyframes goldPulse {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.05);
+    }
+}
+
+/* ❌ Shake Effect */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+    100% { transform: translateX(0); }
+}
+
+/* =============================== */
+/* 🎰 CASINO DEVELOPER STAMP 🎰 */
+/* =============================== */
+
+.devStamp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    background:rgba(0,0,0,0.75);
+    padding:14px 20px;
+    border-radius:10px;
+    font-size:13px;
+    border:1px solid #ffd700;
+    color:#ffd700;
+    box-shadow:0 0 15px #ffd700;
+    letter-spacing:1px;
+    text-align:center;
+    backdrop-filter:blur(6px);
+    z-index:20;
+}
+
+.devStamp b{
+    font-size:15px;
+    letter-spacing:2px;
+}
+
+</style>
+</head>
+<body>
+
+<!-- Background Game Music -->
+<audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Spin Sound Effect -->
+<audio id="spinSound">
+    <source src="https://actions.google.com/sounds/v1/cartoon/wood_plank_flicks.ogg" type="audio/ogg">
+</audio>
+
+<!-- Correct Answer Victory Sound -->
+<audio id="winSound">
+    <source src="https://actions.google.com/sounds/v1/cartoon/clang_and_wobble.ogg" type="audio/ogg">
+</audio>
+
+<!-- Wrong Answer Buzzer -->
+<audio id="wrongSound">
+    <source src="https://actions.google.com/sounds/v1/cartoon/cartoon_boing.ogg" type="audio/ogg">
+</audio>
+
+<!-- Continuous Spin Tick Sound -->
+<audio id="tickSound" loop>
+    <source src="https://actions.google.com/sounds/v1/sports/bicycle_pedaling.ogg" type="audio/ogg">
+</audio>
+
+<div class="lightBeams"></div>
+<div class="goldSpotlight"></div>
+
+<h1>⛑️Safety Week Challenge<br>🎰Spin The Wheel🎰</h1>
+
+<div class="scoreboard">
+Score: <span id="score">0</span>
+</div>
+
+<div class="container">
+    <div class="wheel-wrapper" id="wheelWrap1">
+        <div class="pointer"></div>
+        <canvas id="wheel1" width="380" height="380"></canvas>
+    </div>
+
+    <div class="wheel-wrapper" id="wheelWrap2">
+        <div class="pointer"></div>
+        <canvas id="wheel2" width="380" height="380"></canvas>
+    </div>
+</div>
+
+<button onclick="spin()">SPIN</button>
+
+<button onclick="resetGame()" style="margin-left:20px;background:linear-gradient(45deg,#444,#111);box-shadow:0 0 10px #999;">
+RESET GAME
+</button>
+
+<div id="questionBox"></div>
+
+<canvas id="confettiCanvas" class="confetti"></canvas>
+<canvas id="wrongCanvas" class="confetti"></canvas>
+
+<script>
+const categories=[
+"Fire Safety", "Electrical Safety", "Road Safety", "Lockout Tagout", "Material Handling", 
+"Working At Height", "First Aid", "Machine Guarding", "Chemical Safety", "Sustainability"
+];
+
+const numbers=["Q1","Q2","Q3","Q4","Q5","Q6","Q7","Q8","Q9","Q10"];
+
+const questions = {
+    "Fire Safety": {
+        "Q1": {
+            question: "What should you use to extinguish a Class A fire?",
+            options: ["Water", "Sand", "CO2", "Foam"],
+            correct: 0
+        },
+        "Q2": {
+            question: "What is the first step in case of fire?",
+            options: ["Run Away", "Raise Alarm", "Call Friend", "Hide"],
+            correct: 1
+        },
+	"Q3": {
+            question: "Fire triangle consists of?",
+            options: ["Heat, fuel, oxygen", "Water, fuel, gas", "Air, heat, dust", "Heat only"],
+            correct: 0
+        },
+	"Q4": {
+            question: "Best escape method?",
+            options: ["Use lift", "Use staircase", "Break windows", "Wait"],
+            correct: 1
+        },
+	"Q5": {
+            question: "Fire extinguisher color red indicates?",
+            options: ["CO2", "Water", "Foam", "Powder"],
+            correct: 1
+        },
+	"Q6": {
+            question: "Assembly point means?",
+            options: ["Eating Spot", "Meeting place during emergency", "Parking", "Rest area"],
+            correct: 1
+        },
+	"Q7": {
+            question: "Smoke direction helps?",
+            options: ["Guide escape path", "Block exit", "Increase fire", "None"],
+            correct: 0
+        },
+	"Q8": {
+            question: "Fire drill purpose?",
+            options: ["Training", "Fun", "Noise", "Inspection"],
+            correct: 0
+        },
+	"Q9": {
+            question: "Before using extinguisher?",
+            options: ["Check pressure", "Kick it", "Throw it", "Shake hard"],
+            correct: 0
+        },
+	"Q10": {
+            question: "Major cause of fire?",
+            options: ["Unsafe acts", "Rain", "Cold", "Food"],
+            correct: 0
+        }
+
+    },
+    "Electrical Safety": {
+        "Q1": {
+            question: "What should you do before working on electrical equipment?",
+            options: ["Switch off & isolate", "Touch wires", "Wet hands", "Ignore"],
+            correct: 0
+        },
+        "Q2": {
+            question: "Insulation prevents?",
+            options: ["Shock", "Noise", "Dust", "Heat"],
+            correct: 0
+        },
+	"Q3": {
+            question: "Which PPE must be used for electrical work?",
+            options: ["Rubber gloves", "Metal gloves", "Plastic shoes", "None"],
+            correct: 0
+        },
+	"Q4": {
+            question: "Overloading sockets cause?",
+            options: ["Fire risk", "Cooling", "Safety", "None"],
+            correct: 0
+        },
+	"Q5": {
+            question: "Lockout needed for?",
+            options: ["Control power", "Speed up work", "Decoration", "None"],
+            correct: 0
+        },
+	"Q6": {
+            question: "Damaged cable should be?",
+            options: ["Used", "Ignored", "Replaced", "Hidden"],
+            correct: 2
+        },
+	"Q7": {
+            question: "Water near electricity is?",
+            options: ["Safe", "Dangerous", "Normal", "Good"],
+            correct: 1
+        },
+	"Q8": {
+            question: "What does Circuit breaker do?",
+            options: ["Protect from overload", "Protect from overload", "Decorate", "None"],
+            correct: 0
+        },
+	"Q9": {
+            question: "Electrical panel access should be?",
+            options: ["Blocked", "Free access", "Locked always", "Hidden"],
+            correct: 1
+        },
+	"Q10": {
+            question: "Loose wires will cause?",
+            options: ["Safety", "Shock hazard", "Cooling", "None"],
+            correct: 1
+        }
+
+    },
+    "Road Safety": {
+        "Q1": {
+            question: "When should we wear seatbelts?",
+            options: ["Always", "Never", "Sometimes", "Ignore"],
+            correct: 0
+        },
+        "Q2": {
+            question: "Speed limits are for?",
+            options: ["Safety", "Decoration on Road", "Fun Design", "None"],
+            correct: 0
+        },
+	"Q3": {
+            question: "Helmet protects?",
+            options: ["Head", "Leg", "Hand", "Chest"],
+            correct: 0
+        },
+	"Q4": {
+            question: "Red signal means?",
+            options: ["Go", "Walk", "Reverse", "Stop"],
+            correct: 3
+        },
+	"Q5": {
+            question: "Drink and Drive is?",
+            options: ["Safe", "Fun", "Normal", "Illegal"],
+            correct: 3
+        },
+	"Q6": {
+            question: "Using mobile while driving is?",
+            options: ["Allowed", "Sometimes Okay", "Not Allowed", "For Texting Only"],
+            correct: 2
+        },
+	"Q7": {
+            question: "Pedestrian crossing purpose?",
+            options: ["Safe passage", "Parking", "Stopping", "Decoration"],
+            correct: 0
+        },
+	"Q8": {
+            question: "Over-speeding leads to?",
+            options: ["Accidents", "Safety", "Fuel saving", "Peace"],
+            correct: 0
+        },
+	"Q9": {
+            question: "Tyre condition is important for?",
+            options: ["Sound", "Grip", "Look", "None"],
+            correct: 1
+        },
+	"Q10": {
+            question: "Indicators are used for?",
+            options: ["Speed", "Noise", "Direction", "Light"],
+            correct: 2
+        }
+    },
+    "Lockout Tagout": {
+        "Q1": {
+            question: "LOTO used for?",
+            options: ["Energy isolation", "Decoration", "Speed", "Cleaning"],
+            correct: 0
+        },
+        "Q2": {
+            question: "Tagout means?",
+            options: ["Clap", "Decoration on Road", "Paint", "Label warning"],
+            correct: 3
+        },
+	"Q3": {
+            question: "Before maintenance always?",
+            options: ["Isolate energy", "Start machine", "Ignore", "Rush"],
+            correct: 0
+        },
+	"Q4": {
+            question: "Who removes lock?",
+            options: ["Anyone", "Visitor", "Worker", "Authorized person"],
+            correct: 3
+        },
+	"Q5": {
+            question: "LOTO prevents?",
+            options: ["Cleaning", "Decoration", "Ligthing", "Unexpected startup"],
+            correct: 3
+        },
+	"Q6": {
+            question: "Key are kept with?",
+            options: ["Everyone", "Open area", "Authorized person", "Random person"],
+            correct: 2
+        },
+	"Q7": {
+            question: "Group LOTO used for?",
+            options: ["Multiple workers", "One worker", "Visitors", "None"],
+            correct: 0
+        },
+	"Q8": {
+            question: "How many Energy types?",
+            options: ["Electrical only", "Air only", "Heat only", "Can be multiple"],
+            correct: 3
+        },
+	"Q9": {
+            question: "Try-out step means?",
+            options: ["Start machine", "Verify isolation", "Paint machine", "None"],
+            correct: 1
+        },
+	"Q10": {
+            question: "LOTO color tag indicate?",
+            options: ["Fun activity", "Design", "Warning", "None"],
+            correct: 2
+        }
+    },
+    "Material Handling": {
+        "Q1": {
+            question: "Lift load using?",
+            options: ["Legs", "Back", "Neck", "Arms Only"],
+            correct: 0
+        },
+        "Q2": {
+            question: "Overloading leads to?",
+            options: ["Strength", "Growth", "Injury", "None"],
+            correct: 2
+        },
+	"Q3": {
+            question: "Trolley are used for?",
+            options: ["Heavy items", "Light items", "Decoration", "None"],
+            correct: 0
+        },
+	"Q4": {
+            question: "What are PPE for Material handling?",
+            options: ["Tie", "Scarfs", "Jeans pant", "Gloves"],
+            correct: 3
+        },
+	"Q5": {
+            question: "Stacking must be?",
+            options: ["Random", "Weak", "Loose", "Stable"],
+            correct: 3
+        },
+	"Q6": {
+            question: "Are clear path required?",
+            options: ["Maybe", "Never", "Always", "Not required"],
+            correct: 2
+        },
+	"Q7": {
+            question: "Mechanical aids reduce?",
+            options: ["Strain", "Speed", "Safety", "None"],
+            correct: 0
+        },
+	"Q8": {
+            question: "While lifting Load should always be?",
+            options: ["Far from body", "High from body", "Close to body", "Random as feasible"],
+            correct: 2
+        },
+	"Q9": {
+            question: "Team liftinng is needed for?",
+            options: ["Light Load", "Heavy Load", "Small items", "None"],
+            correct: 1
+        },
+	"Q10": {
+            question: "Unsafe handling causes?",
+            options: ["None", "Fun", "Injury", "Comfort"],
+            correct: 2
+        }
+    },
+    "Working At Height": {
+        "Q1": {
+            question: "Harness should be used above?",
+            options: ["2m", "10m", "1m", "No need"],
+            correct: 0
+        },
+        "Q2": {
+            question: "Guard rails are used for?",
+            options: ["Decoration", "Hanging", "Fall prevention", "None"],
+            correct: 2
+        },
+	"Q3": {
+            question: "The off point must be?",
+            options: ["Random", "Strong", "Loose", "Weak"],
+            correct: 1
+        },
+	"Q4": {
+            question: "What footwear are used for working at work?",
+            options: ["Shock proof Shoes", "Skating shoes", "Anti-slip Shoes", "Bare Foot"],
+            correct: 2
+        },
+	"Q5": {
+            question: "Weather affects?",
+            options: ["Safety", "Fashion", "Nothing", "None"],
+            correct: 0
+        },
+	"Q6": {
+            question: "A platform must be?",
+            options: ["Tilted", "Broken", "Stable", "Slippery"],
+            correct: 2
+        },
+	"Q7": {
+            question: "Working alone at height is?",
+            options: ["Avoided", "Recommended", "Required", "Safe"],
+            correct: 0
+        },
+	"Q8": {
+            question: "Fall arrest system are used for?",
+            options: ["Fashion", "Preventing electric shock", "Protection", "None"],
+            correct: 2
+        },
+	"Q9": {
+            question: "Check ladder for?",
+            options: ["Color", "Damage", "Brand", "None"],
+            correct: 1
+        },
+	"Q10": {
+            question: "Before using harness, what should be done?",
+            options: ["Inspect it", "Ignore it", "Throw it", "Tear it"],
+            correct: 0
+        }
+    },
+    "First Aid": {
+        "Q1": {
+            question: "First Step?",
+            options: ["Check response", "Run away", "Shout", "Ignore"],
+            correct: 0
+        },
+        "Q2": {
+            question: "What is CPR ratio?",
+            options: ["30:2", "10:1", "20:5", "None"],
+            correct: 0
+        },
+	"Q3": {
+            question: "Bleeding can be controlled by?",
+            options: ["Washing wound", "Applying pressure", "Shaking wound", "Can't control"],
+            correct: 1
+        },
+	"Q4": {
+            question: "Burns are treated with?",
+            options: ["Cream", "Oil", "Cool water", "Sand"],
+            correct: 2
+        },
+	"Q5": {
+            question: "Fracture supports are required to?",
+            options: ["Move fast", "Run", "Immobilize area", "Not required"],
+            correct: 2
+        },
+	"Q6": {
+            question: "Choking is sign of?",
+            options: ["Heavy throat", "Clutch throat", "Excess laughing", "Jumping"],
+            correct: 1
+        },
+	"Q7": {
+            question: "First aid kit is kept in area which are?",
+            options: ["Accessible fast", "Locked & Protected", "Hidden", "Near Doctor"],
+            correct: 0
+        },
+	"Q8": {
+            question: "Snake bite causes?",
+            options: ["Energy boost", "Immobilizes limbs", "Cut wound", "Nothing"],
+            correct: 1
+        },
+	"Q9": {
+            question: "Fainting victim must be",
+            options: ["Standing", "Layed down", "Running", "Eating"],
+            correct: 1
+        },
+	"Q10": {
+            question: "Shock symptoms are?",
+            options: ["Pale skin", "Strong voice", "Laughing sensation", "None"],
+            correct: 0
+        }
+    },
+    "Machine Guarding": {
+        "Q1": {
+            question: "Machine guard protects?",
+            options: ["Visitors", "Machine", "Operator", "None"],
+            correct: 2
+        },
+        "Q2": {
+            question: "Gaurds must be removed when?",
+            options: ["Never", "Whenever", "Always", "While working"],
+            correct: 0
+        },
+	"Q3": {
+            question: "Gaurd types?",
+            options: ["Loose", "Fixed", "Broken", "Inaccessible"],
+            correct: 1
+        },
+	"Q4": {
+            question: "Interlock prevents?",
+            options: ["Speed", "Noise", "Operation when open", "None"],
+            correct: 2
+        },
+	"Q5": {
+            question: "While working near machine Loose clothing must be?",
+            options: ["Ignored", "Encouraged", "Avoided", "No matter"],
+            correct: 2
+        },
+	"Q6": {
+            question: "Machine start requires?",
+            options: ["No guards", "Proper gaurds", "Random guards", "None"],
+            correct: 1
+        },
+	"Q7": {
+            question: "Maintenance needs Machine to be in?",
+            options: ["Issolation", "Running", "Charged", "Functioning"],
+            correct: 0
+        },
+	"Q8": {
+            question: "Guards must be checked?",
+            options: ["Occassionally", "Regularly", "Yearly", "Not required"],
+            correct: 1
+        },
+	"Q9": {
+            question: "Training needed for",
+            options: ["Everyone", "Operator", "Visitor", "None"],
+            correct: 1
+        },
+	"Q10": {
+            question: "For guard missing, always?",
+            options: ["Report", "Ignore", "Use anyway", "Skip"],
+            correct: 0
+        }
+    },
+    "Chemical Safety": {
+        "Q1": {
+            question: "MSDS provides?",
+            options: ["Food info", "SOP", "Chemical info", "None"],
+            correct: 2
+        },
+        "Q2": {
+            question: "What PPE are used for handling chemicals?",
+            options: ["Gloves", "Slippers", "Bare Hands", "Casual wear"],
+            correct: 0
+        },
+	"Q3": {
+            question: "Chemical stored must be?",
+            options: ["Different color", "Labelled", "Random", "Mixed"],
+            correct: 1
+        },
+	"Q4": {
+            question: "If chemicals is spilled, then?",
+            options: ["Ignore spill", "Hide spill", "Clean safely", "None"],
+            correct: 2
+        },
+	"Q5": {
+            question: "Chemicals inhallation risk is controlled by",
+            options: ["Scarf", "Shirt", "Respirator", "Balloons"],
+            correct: 2
+        },
+	"Q6": {
+            question: "Mixing chemicals?",
+            options: ["Avoid unless trained", "Do always", "As you know", "None"],
+            correct: 0
+        },
+	"Q7": {
+            question: "If acid is splashed?",
+            options: ["Wash with water", "Close eyes", "Ignore", "Nothing happens"],
+            correct: 0
+        },
+	"Q8": {
+            question: "When working with chemicals, Ventilation is?",
+            options: ["Occassionally", "Needed", "Closed", "Not required"],
+            correct: 1
+        },
+	"Q9": {
+            question: "When handling chemicals, Training is needed",
+            options: ["Maybe", "Yes", "No", "Never"],
+            correct: 1
+        },
+	"Q10": {
+            question: "Label color means?",
+            options: ["Hazard info", "Decoration info", "Design info", "Branding info"],
+            correct: 0
+        }
+    },
+    "Sustainability": {
+        "Q1": {
+            question: "REDUCE means?",
+            options: ["Use more", "Use as required", "Use less", "Waste"],
+            correct: 2
+        },
+        "Q2": {
+            question: "Below of which is a Recycle material?",
+            options: ["Paper", "Food waste", "All chemicals", "None"],
+            correct: 0
+        },
+	"Q3": {
+            question: "Energy saving example is?",
+            options: ["Switching on light", "Switching off light", "Keep fans on", "Keep lights on"],
+            correct: 1
+        },
+	"Q4": {
+            question: "Water saving example is?",
+            options: ["Using maximum water", "Wasting water", "Close water taps", "Open water taps"],
+            correct: 2
+        },
+	"Q5": {
+            question: "Eco-friendly means",
+            options: ["Low pollution", "High pollution", "Carbon outlets", "All"],
+            correct: 0
+        },
+	"Q6": {
+            question: "Plant trees for improving?",
+            options: ["Environment", "Heat", "Noise", "Decoration"],
+            correct: 0
+        },
+	"Q7": {
+            question: "REUSE means?",
+            options: ["Use once", "Use never", "Use again", "Use sometimes"],
+            correct: 2
+        },
+	"Q8": {
+            question: "Solar energy is?",
+            options: ["Wastefull", "Renewable", "Non-renewable", "Rare"],
+            correct: 1
+        },
+	"Q9": {
+            question: "Waste segregation is needed to",
+            options: ["Mix waste", "Seperate waste", "Burn waste", "Dump waste"],
+            correct: 1
+        },
+	"Q10": {
+            question: "Green house gases causes?",
+            options: ["Warming", "Cooling", "Snowing", "Winds"],
+            correct: 0
+        }
+    }
+};
+
+let score=0;
+
+const bgMusic = document.getElementById("bgMusic");
+bgMusic.volume = 0.3; // 30% volume
+
+const spinSound = document.getElementById("spinSound");
+
+const winSound = document.getElementById("winSound");
+
+const wrongSound = document.getElementById("wrongSound");
+
+const tickSound = document.getElementById("tickSound");
+
+const wheel1=document.getElementById("wheel1");
+const wheel2=document.getElementById("wheel2");
+const ctx1=wheel1.getContext("2d");
+const ctx2=wheel2.getContext("2d");
+
+let angle1=0, angle2=0;
+const radius=190;
+const arc1=2*Math.PI/categories.length;
+const arc2=2*Math.PI/numbers.length;
+
+function drawWheel(ctx,labels,angle,arc){
+ctx.clearRect(0,0,380,380);
+for(let i=0;i<labels.length;i++){
+ctx.beginPath();
+ctx.fillStyle=`hsl(${i*36},80%,45%)`;
+ctx.moveTo(radius,radius);
+ctx.arc(radius,radius,radius,angle+i*arc,angle+(i+1)*arc);
+ctx.fill();
+
+ctx.save();
+ctx.translate(radius,radius);
+ctx.rotate(angle+i*arc+arc/2);
+ctx.translate(radius-85,0);
+ctx.font="bold 15px Orbitron";
+ctx.fillStyle="white";
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+ctx.shadowColor="#fff";
+ctx.shadowBlur=8;
+ctx.fillText(labels[i],0,0);
+ctx.restore();
+}
+}
+
+function spin(){
+
+// Remove WRONG CONFETI before new spin
+clearWrongEffect();
+
+// Remove glow before new spin
+document.getElementById("wheelWrap1").classList.remove("glow");
+document.getElementById("wheelWrap2").classList.remove("glow");
+
+spinSound.currentTime = 0;  // 🔊 play spin sound
+spinSound.play();
+
+tickSound.currentTime = 0;  // 🔊 play tick sound
+tickSound.play();
+
+bgMusic.play();	// 🔊 Start background music
+
+document.getElementById("questionBox").innerHTML="";
+const index1=Math.floor(Math.random()*categories.length);
+const index2=Math.floor(Math.random()*numbers.length);
+
+const target1=(2*Math.PI*3)+((3*Math.PI/2)-(index1*arc1+arc1/2));
+const target2=(2*Math.PI*3)+((3*Math.PI/2)-(index2*arc2+arc2/2));
+
+animateSpin(target1,target2);
+}
+
+function animateSpin(target1,target2){
+const duration=4000;
+const start=performance.now();
+const startAngle1=angle1;
+const startAngle2=angle2;
+
+function animate(time){
+const progress=Math.min((time-start)/duration,1);
+const ease=1-Math.pow(1-progress,3);
+
+angle1=startAngle1+ease*target1;
+angle2=startAngle2+ease*target2;
+
+drawWheel(ctx1,categories,angle1,arc1);
+drawWheel(ctx2,numbers,angle2,arc2);
+
+if(progress<1){
+requestAnimationFrame(animate);
+
+}else{
+
+tickSound.pause();		// 🛑 stop ticking
+tickSound.currentTime = 0;
+
+angle1%=2*Math.PI;
+angle2%=2*Math.PI;
+
+let selected1=Math.floor(((2*Math.PI-angle1+(3*Math.PI/2))%(2*Math.PI))/arc1);
+let selected2=Math.floor(((2*Math.PI-angle2+(3*Math.PI/2))%(2*Math.PI))/arc2);
+
+// Add golden glow to BOTH wheels after spin completes
+document.getElementById("wheelWrap1").classList.add("glow");
+document.getElementById("wheelWrap2").classList.add("glow");
+
+showQuestion(selected1,selected2);
+}
+}
+requestAnimationFrame(animate);
+}
+
+function showQuestion(i1,i2){
+const cat=categories[i1];
+const num=numbers[i2];
+const box=document.getElementById("questionBox");
+
+if(questions[cat] && questions[cat][num]){
+const q=questions[cat][num];
+
+let html=`<div style="font-size:22px;margin-bottom:15px;">
+<b>${cat} - ${num}</b><br>${q.question}</div>`;
+
+html+=`<div class="optionsGrid">`;
+
+q.options.forEach((opt,i)=>{
+html+=`<button class="optionBtn"
+onclick="checkAnswer(${i},${q.correct},this)">
+${opt}</button>`;
+});
+
+html+=`</div><div id="resultMsg" style="margin-top:15px;font-size:20px;"></div>`;
+
+box.innerHTML=html;
+
+}else{
+box.innerHTML=`<b>${cat} - ${num}</b><br>Question not added yet.`;
+}
+}
+
+function checkAnswer(selected,correct,btn){
+const result=document.getElementById("resultMsg");
+document.querySelectorAll(".optionBtn").forEach(b=>b.disabled=true);
+
+if(selected===correct){
+
+winSound.currentTime = 0;	// 🎉 restart sound
+winSound.play();		// 🎉 play victory sound
+
+result.innerHTML="✅ Correct Answer!";
+result.style.color="#00ff00";
+score+=10;
+document.getElementById("score").innerText=score;
+launchConfetti();  // ✅ trigger animation
+
+}else{
+
+wrongSound.currentTime = 0;  // 🔊 restart sound
+wrongSound.play();           // 🔊 play buzzer
+
+result.innerHTML="❌ Wrong Answer!";
+result.style.color="#ff0000";
+launchWrongEffect();  // ❌ trigger animation
+}
+}
+
+// ✅ Correct ANSWER EFFECT
+function launchConfetti(){
+const canvas=document.getElementById("confettiCanvas");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let pieces=[];
+for(let i=0;i<150;i++){
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*6+4,
+d:Math.random()*50
+});
+}
+
+let angle=0;
+function draw(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+angle+=0.01;
+for(let i=0;i<pieces.length;i++){
+let p=pieces[i];
+ctx.beginPath();
+ctx.fillStyle=`hsl(${Math.random()*360},100%,50%)`;
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fill();
+p.y+=Math.cos(angle+p.d)+2;
+}
+requestAnimationFrame(draw);
+}
+draw();
+setTimeout(()=>ctx.clearRect(0,0,canvas.width,canvas.height),2000);
+}
+
+drawWheel(ctx1,categories,angle1,arc1);
+drawWheel(ctx2,numbers,angle2,arc2);
+
+// ❌ WRONG ANSWER EFFECT (STAYS UNTIL NEXT SPIN)
+
+let wrongAnimationFrame;
+let wrongParticles = [];
+let wrongCanvas, wrongCtx;
+
+function launchWrongEffect(){
+
+    wrongCanvas = document.getElementById("wrongCanvas");
+    wrongCtx = wrongCanvas.getContext("2d");
+
+    wrongCanvas.width = window.innerWidth;
+    wrongCanvas.height = window.innerHeight;
+
+    wrongParticles = [];
+
+    for(let i=0;i<80;i++){
+        wrongParticles.push({
+            x: Math.random()*wrongCanvas.width,
+            y: Math.random()*wrongCanvas.height,
+            size: Math.random()*20+15,
+            rotation: Math.random()*360
+        });
+    }
+
+    drawWrongEffect();
+
+    // small shake
+    document.body.style.animation = "shake 0.4s";
+    setTimeout(()=> document.body.style.animation="", 400);
+}
+
+function drawWrongEffect(){
+    wrongCtx.clearRect(0,0,wrongCanvas.width,wrongCanvas.height);
+
+    wrongParticles.forEach(p=>{
+        wrongCtx.save();
+        wrongCtx.translate(p.x,p.y);
+        wrongCtx.rotate(p.rotation*Math.PI/180);
+        wrongCtx.fillStyle="red";
+        wrongCtx.font = p.size+"px Arial";
+        wrongCtx.fillText("✖",0,0);
+        wrongCtx.restore();
+    });
+
+    wrongAnimationFrame = requestAnimationFrame(drawWrongEffect);
+}
+
+function clearWrongEffect(){
+    if(wrongAnimationFrame){
+        cancelAnimationFrame(wrongAnimationFrame);
+    }
+    if(wrongCtx){
+        wrongCtx.clearRect(0,0,wrongCanvas.width,wrongCanvas.height);
+    }
+}
+
+// 🔄 RESET GAME FUNCTION
+function resetGame(){
+
+    // Reset score
+    score = 0;
+    document.getElementById("score").innerText = 0;
+
+    // Clear question box
+    document.getElementById("questionBox").innerHTML = "";
+
+    // Remove glow from wheels
+    document.getElementById("wheelWrap1").classList.remove("glow");
+    document.getElementById("wheelWrap2").classList.remove("glow");
+
+    // Stop all sounds
+    spinSound.pause();
+    tickSound.pause();
+    winSound.pause();
+    wrongSound.pause();
+
+    spinSound.currentTime = 0;
+    tickSound.currentTime = 0;
+    winSound.currentTime = 0;
+    wrongSound.currentTime = 0;
+
+    // Clear confetti canvas
+    const confettiCanvas = document.getElementById("confettiCanvas");
+    const confettiCtx = confettiCanvas.getContext("2d");
+    confettiCtx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+
+    // Clear wrong effect
+    clearWrongEffect();
+
+    // Reset wheel angles visually
+    angle1 = 0;
+    angle2 = 0;
+    drawWheel(ctx1,categories,angle1,arc1);
+    drawWheel(ctx2,numbers,angle2,arc2);
+}
+
+</script>
+
+<!-- 🎰 Developer Casino Stamp -->
+<div class="devStamp">
+    HTML Code<br>
+    <b>Anurag Vishwakarma</b>
+</div>
+
+</body>
+</html>
